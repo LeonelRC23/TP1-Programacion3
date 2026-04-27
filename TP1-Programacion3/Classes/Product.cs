@@ -9,7 +9,7 @@ namespace TP1_Programacion3.Classes
     abstract class Product
     {
         private int Id { get; }
-        private string Name;
+        private string Name { get; }
         private double Price;
         private int Stock;
         private static int idCounter = 0;
