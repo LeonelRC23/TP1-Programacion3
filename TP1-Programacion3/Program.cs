@@ -41,8 +41,9 @@ namespace TP1_Programacion3
                   
                     continue;
                 }
-                if(branchOption== 1 || branchOption == 2) { Console.Clear(); }
+                
                 {
+                    Console.Clear();
                     Console.WriteLine("\nSucursal seleccionada correctamente");
                     Thread.Sleep(1100);
                     Console.Clear();
@@ -68,11 +69,13 @@ namespace TP1_Programacion3
                                 AddProduct(1);
                                 break;
                             case 2:
+                                Console.Clear();
                                 Console.WriteLine("\n[Listado de Productos]");
                                 sucursalCentro.showProducts();
+                                Console.ReadKey();
                                 break;
                             case 3:
-
+                                Console.Clear();
                                 Console.WriteLine("Ingrese el id del producto a vender: ");
                                 int productId = int.Parse(Console.ReadLine());
 
@@ -98,9 +101,14 @@ namespace TP1_Programacion3
                                 }
                                 break;
                             case 0:
+                                Console.Clear();
                                 Console.WriteLine("\nVolviendo al menú principal...");
+                                Thread.Sleep(1100);
+                                Console.Clear();
+
                                 break;
                             default:
+                                Console.Clear();
                                 Console.WriteLine("\nOpción no válida.");
                                 break;
                         }
@@ -126,6 +134,7 @@ namespace TP1_Programacion3
                             case 2:
                                 Console.WriteLine("\n[Listado de Productos]");
                                 sucursalNorte.showProducts();
+                                Console.ReadKey();
                                 break;
                             case 3:
                                 Console.WriteLine("\n[En desarrollo: Lógica para vender producto]");
