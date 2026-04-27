@@ -24,7 +24,7 @@ namespace TP1_Programacion3.Classes
                 Console.WriteLine($"Codigo: {product.GetId()}.");
                 Console.WriteLine($"Nombre: {product.GetName()}.");
                 Console.WriteLine($"Precio: {product.GetPrice()}.");
-                Console.WriteLine($"Codigo: {product.GetStock()}.");
+                Console.WriteLine($"Stock: {product.GetStock()}.");
 
                 Console.WriteLine("------------------------------");
             }

@@ -1,76 +1,258 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TP1_Programacion3.Classes;
 
 namespace TP1_Programacion3
 {
     internal class Program
     {
+        static List<Product> productsListCentro = new List<Product>();
+        static List<Product> productsListNorte = new List<Product>();
         static void Main(string[] args)
         {
-            int branchOption; 
-            int productsOption; 
+            int branchOption;
+            int productsOption;
 
-            Tv tv1 = new Tv(1, "TV Samsung", 1000.00, 100, 35.5, "Oled");
+            Tv tv1 = new Tv("TV Samsung", 1000.00, 100, 35.5, "Oled");
+            Tv tv2 = new Tv("TV LG", 1200.00, 120, 50.5, "Nano Oled");
 
-            List<Product> productsList = new List<Product>();
-            productsList.Add(tv1);
+            productsListCentro.Add(tv1);
+            productsListNorte.Add(tv2);
 
-            Sucursal sucursalCentro = new Sucursal("Centro", productsList);
+            Sucursal sucursalCentro = new Sucursal("Centro", productsListCentro);
+            Sucursal sucursalNorte = new Sucursal("Norte", productsListNorte);
 
-            Console.WriteLine("Lista de sucursales:");
-            Console.WriteLine("1- Sucursal centro.");
-            Console.WriteLine("2- .");
-            Console.Write("Seleccione una sucursal (0 para salir): ");
-            branchOption = int.Parse(Console.ReadLine());
-
-            if (branchOption == 1)
+            do
             {
-                // === MENÚ SECUNDARIO (ACCIONES DE PRODUCTOS) ===
-                do
+                Console.WriteLine("\n=== SISTEMA DE VENTAS ===");
+                Console.WriteLine("1- Sucursal centro.");
+                Console.WriteLine("1- Sucursal norte.");
+                Console.WriteLine("0- Salir.");
+                Console.Write("Seleccione una sucursal: ");
+
+                if (!int.TryParse(Console.ReadLine(), out branchOption))
                 {
-                    Console.WriteLine("\n--- Menú de Sucursal Centro ---");
-                    Console.WriteLine("1- Agregar un producto.");
-                    Console.WriteLine("2- Listar productos.");
-                    Console.WriteLine("3- Vender un producto.");
-                    Console.WriteLine("0- Volver al menú de sucursales."); // Opción vital para no quedar atrapado
-                    Console.Write("Ingrese una opción: ");
-                    productsOption = int.Parse(Console.ReadLine());
+                    branchOption= -1;
+                    Console.WriteLine("Entrada no valida, presione una tecla para continuar...");
+                    Console.ReadKey();
+                    continue;
+                }
 
-                    switch (productsOption)
+                if (branchOption == 1)
+                {
+                    do
                     {
-                        case 1:
-                            Console.WriteLine("\n[En desarrollo: Lógica para agregar producto]");
-                            break;
-                        case 2:
-                            Console.WriteLine("\n[Listado de Productos]");
-                            sucursalCentro.showProducts();
-                            break;
-                        case 3:
-                            Console.WriteLine("\n[En desarrollo: Lógica para vender producto]");
-                            break;
-                        case 0:
-                            Console.WriteLine("\nVolviendo al menú principal...");
-                            break;
-                        default:
-                            Console.WriteLine("\nOpción no válida. Intente nuevamente.");
-                            break;
-                    }
+                        Console.WriteLine("\n--- Menú de Sucursal Centro ---");
+                        Console.WriteLine("1- Agregar un producto.");
+                        Console.WriteLine("2- Listar productos.");
+                        Console.WriteLine("3- Vender un producto.");
+                        Console.WriteLine("0- Volver al menú de sucursales.");
+                        Console.Write("Ingrese una opción: ");
 
-                } while (productsOption != 0); // Este ciclo se repite hasta que el usuario pulse 0
-            }
-            else if (branchOption != 0 && branchOption != 1)
-            {
-                Console.WriteLine("\nSucursal no encontrada o en desarrollo.");
-            }
+                        if (!int.TryParse(Console.ReadLine(), out productsOption)) productsOption = -1;
 
-        } while (branchOption != 0); // El programa completo se repite hasta pulsar 0 aquí
+                        switch (productsOption)
+                        {
+                            case 1:
+                                AddProduct(1);
+                                break;
+                            case 2:
+                                Console.WriteLine("\n[Listado de Productos]");
+                                sucursalCentro.showProducts();
+                                break;
+                            case 3:
+
+                                Console.WriteLine("Ingrese el id del producto a vender: ");
+                                int productId = int.Parse(Console.ReadLine());
+
+                                foreach(Product product in productsListCentro)
+                                {
+                                    if(productId == product.GetId())
+                                    {
+                                        Console.WriteLine("\nProducto encontrado!");
+                                        Console.WriteLine("\nIngrese la cantidad a vender: ");
+                                        int quantity = int.Parse(Console.ReadLine());
+                                        Console.WriteLine("\nElija el metodo de pago: ");
+                                        Console.WriteLine("\n1- Efectivo.");
+                                        Console.WriteLine("\n1- 6 cuotas sin interes.");
+                                        Console.WriteLine("\n1- 12 cuotas con interes.");
+                                        int paymentOption = int.Parse(Console.ReadLine());
+
+                                        product.Sale(quantity, paymentOption);
+
+                                    } else
+                                    {
+                                        Console.WriteLine("Producto no encontrado.");
+                                    }
+                                }
+                                break;
+                            case 0:
+                                Console.WriteLine("\nVolviendo al menú principal...");
+                                break;
+                            default:
+                                Console.WriteLine("\nOpción no válida.");
+                                break;
+                        }
+
+                    } while (productsOption != 0);
+                }
+                else if (branchOption == 2)
+                {
+                    do
+                    {
+                        Console.WriteLine("\n--- Menú de Sucursal Norte ---");
+                        Console.WriteLine("1- Agregar un producto.");
+                        Console.WriteLine("2- Listar productos.");
+                        Console.WriteLine("3- Vender un producto.");
+                        Console.WriteLine("0- Volver al menú de sucursales.");
+                        Console.Write("Ingrese una opción: ");
+                        if (!int.TryParse(Console.ReadLine(), out productsOption)) productsOption = -1;
+                        switch (productsOption)
+                        {
+                            case 1:
+                                AddProduct(2);
+                                break;
+                            case 2:
+                                Console.WriteLine("\n[Listado de Productos]");
+                                sucursalNorte.showProducts();
+                                break;
+                            case 3:
+                                Console.WriteLine("\n[En desarrollo: Lógica para vender producto]");
+                                break;
+                            case 0:
+                                Console.WriteLine("\nVolviendo al menú principal...");
+                                break;
+                            default:
+                                Console.WriteLine("\nOpción no válida.");
+                                break;
+                        }
+                    } while (productsOption != 0);
+                }
+                else if (branchOption != 0)
+                {
+                    Console.WriteLine("\nSucursal no encontrada.");
+                }
+
+            } while (branchOption != 0); 
 
             Console.WriteLine("\n¡Gracias por utilizar el sistema!");
         }
-}
+
+        public static void AddProduct(int branchSelected)
+        {
+            int option;
+
+            Console.WriteLine("\n[Tipo de producto a crear]");
+            Console.WriteLine("\n1- TV.");
+            Console.WriteLine("\n2- Heladera.");
+            Console.WriteLine("\n3- Lavarropas.");
+            Console.WriteLine("Ingrese una opción: ");
+            
+            if(!int.TryParse(Console.ReadLine(), out option)) option = -1;
+
+            switch (option)
+            {
+                case 1:
+                    {
+                        
+                        Console.WriteLine("\n[Creando TV]");
+                        Console.WriteLine("\nIngrese el nombre del producto: ");
+                        string name = Console.ReadLine();
+                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00): ");
+                        double price = double.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese el stock disponible en la sucursal: ");
+                        int stock = int.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese el tamaño de la pantalla (Expresado en pulgadas, ejemplo 55.5): ");
+                        double inches = double.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese el tipo de pantalla de la TV: ");
+                        string screenType = Console.ReadLine();
+
+                        Tv newTv = new Tv(name, price, stock, inches, screenType);
+
+                        if(branchSelected == 1)
+                        {
+                            productsListCentro.Add(newTv);
+                        } else if (branchSelected == 2)
+                        {
+                            productsListNorte.Add(newTv);
+                        }
+
+                        Console.WriteLine("\nProducto agregado correctamente.");
+
+                        break;
+                    }
+
+                case 2:
+                    {
+                        Console.WriteLine("\n[Creando Heladera]");
+                        Console.WriteLine("\nIngrese el nombre del producto: ");
+                        string name = Console.ReadLine();
+                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00): ");
+                        double price = double.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese el stock disponible en la sucursal: ");
+                        int stock = int.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350.5): ");
+                        double capacity = double.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese el tipo de heladera (Ejemplo: sin freezer, con freezer, etc): ");
+                        string type = Console.ReadLine();
+
+                        Refrigerator newRefrigerator = new Refrigerator(name, price, stock, capacity, type);
+
+                        if (branchSelected == 1)
+                        {
+                            productsListCentro.Add(newRefrigerator);
+
+                        }
+                        else if (branchSelected == 2)
+                        {
+                            productsListNorte.Add(newRefrigerator);
+                        }
+
+                        Console.WriteLine("\nProducto agregado correctamente.");
+
+                        break;
+                    }
+
+                    case 3:
+                    {
+                        Console.WriteLine("[Creando lavarropas]");
+                        Console.WriteLine("\nIngrese el nombre del producto: ");
+                        string name = Console.ReadLine();
+                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00): ");
+                        double price = double.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese el stock disponible en la sucursal: ");
+                        int stock = int.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese la capacidad de carga del lavarropas (Expresada en kg, ejemplo 7.5): ");
+                        double loadCapacity = double.Parse(Console.ReadLine());
+                        Console.WriteLine("\nIngrese el tipo de lavarropas (Ejemplo: carga frontal, carga superior, etc): ");
+                        string type = Console.ReadLine();
+
+                        WashingMachine newWashingMachine = new WashingMachine(name, price, stock, loadCapacity, type);
+
+                        if (branchSelected == 1)
+                        {
+                            productsListCentro.Add(newWashingMachine);
+
+                        }
+                        else if (branchSelected == 2)
+                        {
+                            productsListNorte.Add(newWashingMachine);
+                        }
+
+                        Console.WriteLine("\nProducto agregado correctamente.");
+
+                        break;
+                    }
+
+                default:
+                    {
+                        Console.WriteLine("\nOpción no válida.");
+
+                        break;
+                    }
+            }
+        }
+
+
     }
 }

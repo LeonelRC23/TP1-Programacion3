@@ -44,8 +44,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Classes\Product.cs" />
+    <Compile Include="Classes\Refrigerator.cs" />
     <Compile Include="Classes\Sucursal.cs" />
     <Compile Include="Classes\Tv.cs" />
+    <Compile Include="Classes\WashingMachine.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

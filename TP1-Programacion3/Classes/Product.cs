@@ -12,13 +12,72 @@ namespace TP1_Programacion3.Classes
         private string Name;
         private double Price;
         private int Stock;
+        private static int idCounter = 0;
 
-        public Product(int id, string name, double price, int stock)
+        public Product(string name, double price, int stock)
         {
-            this.Id = id;
+            idCounter++;
+
+            this.Id = idCounter;
             this.Name = name;
             this.Price = price;
             this.Stock = stock;
+        }
+
+        public (int, double) CalculateFinalPrice(int quantity, int option)
+        {
+            double price = GetPrice();
+
+            if (option == 1)
+            {
+                double finalPrice = (price * quantity) - ((price * quantity) * 0.2);
+                int cuotes = 0;
+
+                Console.WriteLine("\nPrecio actual en efectivo: " + finalPrice);
+
+                return (cuotes, finalPrice);
+
+            }
+            else if (option == 2)
+            {
+                double finalPrice = price * quantity;
+                int cuotes = 6;
+                double installmentPrice = finalPrice / cuotes;
+
+                Console.WriteLine("\nPrecio actual en " + cuotes + " sin interes: " + installmentPrice);
+
+                return (cuotes, installmentPrice);
+
+            }
+            else if (option == 3)
+            {
+                double finalPrice = price * quantity;
+                int cuotes = 12;
+                double installmentPrice = finalPrice / cuotes;
+
+                Console.WriteLine("\nPrecio actual en " + cuotes + " con interes: " + installmentPrice);
+
+                return (cuotes, installmentPrice);
+            }
+
+            Console.WriteLine("\n Opción de pago inválida.");
+            return (0, 0.0);
+        }
+
+        public void Sale(int quantity, int option)
+        {
+            //Se debe verificar la logica de estos dos metodos para seleccionar el producto correcto y realizar la venta
+
+            (int, double) result = CalculateFinalPrice(quantity, option);
+
+            if(result == (0, 0.0))
+            {
+                Console.WriteLine("\nLa venta no se realizo.");
+            } else
+            {
+                SetStock(quantity);
+                Console.WriteLine("\nLa venta se realizo con exito.");
+            }
         }
 
         public int GetId()
@@ -39,6 +98,11 @@ namespace TP1_Programacion3.Classes
         public int GetStock()
         {
             return this.Stock;
+        }
+
+        public void SetStock(int quantity)
+        {
+            this.Stock = Stock - quantity;
         }
     }
 }
