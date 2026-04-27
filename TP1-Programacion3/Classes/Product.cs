@@ -8,7 +8,7 @@ namespace TP1_Programacion3.Classes
 {
     abstract class Product
     {
-        private int Id;
+        private int Id { get; }
         private string Name;
         private double Price;
         private int Stock;
@@ -22,6 +22,8 @@ namespace TP1_Programacion3.Classes
             this.Name = name;
             this.Price = price;
             this.Stock = stock;
+
+
         }
 
         public (int, double) CalculateFinalPrice(int quantity, int option)
