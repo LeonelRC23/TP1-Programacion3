@@ -26,6 +26,7 @@ namespace TP1_Programacion3.Classes
 
         public (int, double) CalculateFinalPrice(int quantity, int option)
         {
+            // Hacer este metodo abstracto y que cada clase hija lo implemente a su manera, por ejemplo, el producto de tecnologia no tiene descuento por pago en efectivo, pero el producto de ropa si tiene un descuento del 20% por pago en efectivo.
             double price = GetPrice();
 
             if (option == 1)
@@ -66,8 +67,6 @@ namespace TP1_Programacion3.Classes
 
         public void Sale(int quantity, int option)
         {
-            //Se debe verificar la logica de estos dos metodos para seleccionar el producto correcto y realizar la venta
-
             (int, double) result = CalculateFinalPrice(quantity, option);
 
             if(result == (0, 0.0))
