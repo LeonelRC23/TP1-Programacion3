@@ -93,6 +93,8 @@ namespace TP1_Programacion3
                                         int paymentOption = int.Parse(Console.ReadLine());
 
                                         product.Sale(quantity, paymentOption);
+                                        Console.ReadKey(); Console.Clear();
+                                        break;
 
                                     } else
                                     {
@@ -137,7 +139,33 @@ namespace TP1_Programacion3
                                 Console.ReadKey();
                                 break;
                             case 3:
-                                Console.WriteLine("\n[En desarrollo: Lógica para vender producto]");
+                                Console.Clear();
+                                Console.WriteLine("Ingrese el id del producto a vender: ");
+                                int productId = int.Parse(Console.ReadLine());
+
+                                foreach (Product product in productsListNorte)
+                                {
+                                    if (productId == product.GetId())
+                                    {
+                                        Console.WriteLine("\nProducto encontrado!");
+                                        Console.WriteLine("\nIngrese la cantidad a vender: ");
+                                        int quantity = int.Parse(Console.ReadLine());
+                                        Console.WriteLine("\nElija el metodo de pago: ");
+                                        Console.WriteLine("\n1- Efectivo.");
+                                        Console.WriteLine("\n2- 6 cuotas sin interes.");
+                                        Console.WriteLine("\n3- 12 cuotas con interes.");
+                                        int paymentOption = int.Parse(Console.ReadLine());
+                                        Console.Clear();
+                                        product.Sale(quantity, paymentOption);
+                                        
+                                        Console.ReadKey(); Console.Clear(); 
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Producto no encontrado.");
+                                    }
+                                }
                                 break;
                             case 0:
                                 Console.WriteLine("\nVolviendo al menú principal...");
