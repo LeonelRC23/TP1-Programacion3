@@ -81,11 +81,13 @@ namespace TP1_Programacion3
                                 Console.Clear();
                                 Console.WriteLine("Ingrese el id del producto a vender: ");
                                 int productId = int.Parse(Console.ReadLine());
+                                bool productFound = false;
 
-                                foreach(Product product in productsListCentro)
+                                foreach (Product product in productsListCentro)
                                 {
                                     if(productId == product.GetId())
                                     {
+                                        productFound = true;
                                         Console.WriteLine("\nProducto encontrado!");
                                         Console.WriteLine("\nIngrese la cantidad a vender: ");
                                         int quantity = int.Parse(Console.ReadLine());
@@ -101,9 +103,12 @@ namespace TP1_Programacion3
 
                                     } else
                                     {
-                                        Console.WriteLine("Producto no encontrado.");
+                                        if(!productFound)
+                                        {
+                                            Console.WriteLine("Producto no encontrado, volviendo al menu anterior...");
+                                            Thread.Sleep(1500);
+                                        }
                                     }
-                                    //revisar logica, tiene producto encontrado y producto no encontrado al mismo tiempo, revisar si se puede optimizar para que no se repita el mensaje de producto no encontrado por cada iteracion del foreach
                                 }
                                 break;
                             case 0:
@@ -146,11 +151,13 @@ namespace TP1_Programacion3
                                 Console.Clear();
                                 Console.WriteLine("Ingrese el id del producto a vender: ");
                                 int productId = int.Parse(Console.ReadLine());
+                                bool productFound = false;
 
                                 foreach (Product product in productsListNorte)
                                 {
                                     if (productId == product.GetId())
                                     {
+                                        productFound = true;
                                         Console.WriteLine("\nProducto encontrado!");
                                         Console.WriteLine("\nIngrese la cantidad a vender: ");
                                         int quantity = int.Parse(Console.ReadLine());
@@ -167,7 +174,11 @@ namespace TP1_Programacion3
                                     }
                                     else
                                     {
-                                        Console.WriteLine("Producto no encontrado.");
+                                        if(!productFound)
+                                        {
+                                            Console.WriteLine("Producto no encontrado, volviendo al menu anterior...");
+                                            Thread.Sleep(1500);
+                                        }
                                     }
                                 }
                                 break;
