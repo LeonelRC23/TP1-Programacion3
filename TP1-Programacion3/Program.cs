@@ -43,7 +43,7 @@ namespace TP1_Programacion3
                 }
                 
                 {
-                    if(branchOption != 0)
+                    if(branchOption == 1 || branchOption == 2)
                     {
                         Console.Clear();
                         Console.WriteLine("\nSucursal seleccionada correctamente");
@@ -79,7 +79,8 @@ namespace TP1_Programacion3
                                 break;
                             case 3:
                                 Console.Clear();
-                                Console.WriteLine("Ingrese el id del producto a vender: ");
+                                Console.WriteLine("Ingrese el id del producto a vender");
+                                Console.Write("R: ");
                                 int productId = int.Parse(Console.ReadLine());
                                 bool productFound = false;
 
@@ -89,26 +90,26 @@ namespace TP1_Programacion3
                                     {
                                         productFound = true;
                                         Console.WriteLine("\nProducto encontrado!");
-                                        Console.WriteLine("\nIngrese la cantidad a vender: ");
+                                        Console.WriteLine("\nIngrese la cantidad a vender");
+                                        Console.Write("R: ");
                                         int quantity = int.Parse(Console.ReadLine());
-                                        Console.WriteLine("\nElija el metodo de pago: ");
+                                        Console.WriteLine("\nElija el metodo de pago");
                                         Console.WriteLine("\n1- Efectivo.");
                                         Console.WriteLine("\n2- 6 cuotas sin interes.");
                                         Console.WriteLine("\n3- 12 cuotas con interes.");
+                                        Console.Write("R: ");
                                         int paymentOption = int.Parse(Console.ReadLine());
-
                                         product.Sale(quantity, paymentOption);
                                         Console.ReadKey(); Console.Clear();
                                         break;
 
-                                    } else
-                                    {
-                                        if(!productFound)
-                                        {
-                                            Console.WriteLine("Producto no encontrado, volviendo al menu anterior...");
-                                            Thread.Sleep(1500);
-                                        }
                                     }
+                                }
+
+                                if (!productFound)
+                                {
+                                    Console.WriteLine("Producto no encontrado, volviendo al menu anterior...");
+                                    Thread.Sleep(1500);
                                 }
                                 break;
                             case 0:
@@ -160,27 +161,28 @@ namespace TP1_Programacion3
                                         productFound = true;
                                         Console.WriteLine("\nProducto encontrado!");
                                         Console.WriteLine("\nIngrese la cantidad a vender: ");
+                                        Console.Write("R: ");
                                         int quantity = int.Parse(Console.ReadLine());
                                         Console.WriteLine("\nElija el metodo de pago: ");
                                         Console.WriteLine("\n1- Efectivo.");
                                         Console.WriteLine("\n2- 6 cuotas sin interes.");
                                         Console.WriteLine("\n3- 12 cuotas con interes.");
+                                        Console.Write("R: ");
                                         int paymentOption = int.Parse(Console.ReadLine());
                                         Console.Clear();
-                                        product.Sale(quantity, paymentOption);
-                                        
-                                        Console.ReadKey(); Console.Clear(); 
+                                        product.Sale(quantity, paymentOption);                                       
+                                        Console.ReadKey(); 
+                                        Console.Clear(); 
                                         break;
                                     }
-                                    else
-                                    {
-                                        if(!productFound)
-                                        {
-                                            Console.WriteLine("Producto no encontrado, volviendo al menu anterior...");
-                                            Thread.Sleep(1500);
-                                        }
-                                    }
                                 }
+
+                                if (!productFound)
+                                {
+                                    Console.WriteLine("Producto no encontrado, volviendo al menu anterior...");
+                                    Thread.Sleep(1500);
+                                }
+
                                 break;
                             case 0:
                                 Console.WriteLine("\nVolviendo al menú principal...");
@@ -193,7 +195,10 @@ namespace TP1_Programacion3
                 }
                 else if (branchOption != 0)
                 {
+                    Console.Clear();
                     Console.WriteLine("\nSucursal no encontrada.");
+                    Thread.Sleep(1500);
+                    Console.Clear();
                 }
 
             } while (branchOption != 0); 
@@ -209,7 +214,7 @@ namespace TP1_Programacion3
             Console.WriteLine("\n1- TV.");
             Console.WriteLine("\n2- Heladera.");
             Console.WriteLine("\n3- Lavarropas.");
-            Console.WriteLine("Ingrese una opción: ");
+            Console.Write("Ingrese una opción: ");
             
             if(!int.TryParse(Console.ReadLine(), out option)) option = -1;
 
@@ -219,15 +224,20 @@ namespace TP1_Programacion3
                     {
                         Console.Clear();
                         Console.WriteLine("\n[Creando TV]");
-                        Console.WriteLine("\nIngrese el nombre del producto: ");
+                        Console.WriteLine("\nIngrese el nombre del producto");
+                        Console.Write("R: ");
                         string name = Console.ReadLine();
-                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00): ");
+                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
+                        Console.Write("R: ");
                         double price = double.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese el stock disponible en la sucursal: ");
+                        Console.WriteLine("\nIngrese el stock disponible en la sucursal");
+                        Console.Write("R: ");
                         int stock = int.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese el tamaño de la pantalla (Expresado en pulgadas, ejemplo 55.5): ");
+                        Console.WriteLine("\nIngrese el tamaño de la pantalla (Expresado en pulgadas, ejemplo 55.5)");
+                        Console.Write("R: ");
                         double inches = double.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese el tipo de pantalla de la TV: ");
+                        Console.WriteLine("\nIngrese el tipo de pantalla de la TV");
+                        Console.Write("R: ");
                         string screenType = Console.ReadLine();
 
                         Tv newTv = new Tv(name, price, stock, inches, screenType);
@@ -249,15 +259,20 @@ namespace TP1_Programacion3
                     {
                         Console.Clear();
                         Console.WriteLine("\n[Creando Heladera]");
-                        Console.WriteLine("\nIngrese el nombre del producto: ");
+                        Console.WriteLine("\nIngrese el nombre del producto");
+                        Console.Write("R: ");
                         string name = Console.ReadLine();
-                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00): ");
+                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
+                        Console.Write("R: ");
                         double price = double.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese el stock disponible en la sucursal: ");
+                        Console.WriteLine("\nIngrese el stock disponible en la sucursal");
+                        Console.Write("R: ");
                         int stock = int.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350.5): ");
+                        Console.WriteLine("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350.5)");
+                        Console.Write("R: ");
                         double capacity = double.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese el tipo de heladera (Ejemplo: sin freezer, con freezer, etc): ");
+                        Console.WriteLine("\nIngrese el tipo de heladera (Ejemplo: sin freezer, con freezer, etc)");
+                        Console.Write("R: ");
                         string type = Console.ReadLine();
 
                         Refrigerator newRefrigerator = new Refrigerator(name, price, stock, capacity, type);
@@ -281,15 +296,20 @@ namespace TP1_Programacion3
                     {
                         Console.Clear();
                         Console.WriteLine("[Creando lavarropas]");
-                        Console.WriteLine("\nIngrese el nombre del producto: ");
+                        Console.WriteLine("\nIngrese el nombre del producto");
+                        Console.Write("R: ");
                         string name = Console.ReadLine();
-                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00): ");
+                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
+                        Console.Write("R: ");
                         double price = double.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese el stock disponible en la sucursal: ");
+                        Console.WriteLine("\nIngrese el stock disponible en la sucursal");
+                        Console.Write("R: ");
                         int stock = int.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese la capacidad de carga del lavarropas (Expresada en kg, ejemplo 7.5): ");
+                        Console.WriteLine("\nIngrese la capacidad de carga del lavarropas (Expresada en kg, ejemplo 7.5)");
+                        Console.Write("R: ");
                         double loadCapacity = double.Parse(Console.ReadLine());
-                        Console.WriteLine("\nIngrese el tipo de lavarropas (Ejemplo: carga frontal, carga superior, etc): ");
+                        Console.WriteLine("\nIngrese el tipo de lavarropas (Ejemplo: carga frontal, carga superior, etc)");
+                        Console.Write("R: ");
                         string type = Console.ReadLine();
 
                         WashingMachine newWashingMachine = new WashingMachine(name, price, stock, loadCapacity, type);

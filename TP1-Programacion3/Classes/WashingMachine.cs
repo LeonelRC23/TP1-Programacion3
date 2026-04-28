@@ -23,7 +23,7 @@ namespace TP1_Programacion3.Classes
             {
                 double finalPrice = (price * quantity) - ((price * quantity) * 0.2);
                 int cuotes = 0;
-                Console.WriteLine("\nPrecio actual en efectivo: " + finalPrice);
+                Console.WriteLine($"\nPrecio actual en efectivo: ${finalPrice:F2}");
                 return (cuotes, finalPrice);
             }
             else if (option == 2)
@@ -31,7 +31,7 @@ namespace TP1_Programacion3.Classes
                 double finalPrice = price * quantity;
                 int cuotes = 6;
                 double installmentPrice = finalPrice / cuotes;
-                Console.WriteLine("\nPrecio actual en " + cuotes + " sin interes: " + installmentPrice);
+                Console.WriteLine($"\nPrecio actual en ${cuotes} sin interes: ${installmentPrice}");
                 return (cuotes, installmentPrice);
             }
             else if (option == 3)
@@ -39,7 +39,7 @@ namespace TP1_Programacion3.Classes
                 double finalPrice = (price * quantity) + ((price * quantity) * 0.1);
                 int cuotes = 12;
                 double installmentPrice = finalPrice / cuotes;
-                Console.WriteLine("\nPrecio actual en " + cuotes + " con interes: " + installmentPrice);
+                Console.WriteLine($"\nPrecio actual en ${cuotes} con interes: ${installmentPrice}");
                 return (cuotes, installmentPrice);
             }
             Console.WriteLine("\n Opción de pago inválida.");

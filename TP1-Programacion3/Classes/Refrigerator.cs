@@ -26,7 +26,7 @@ namespace TP1_Programacion3.Classes
                 double finalPrice = (price * quantity) - ((price * quantity) * 0.2);
                 int cuotes = 0;
 
-                Console.WriteLine("\nPrecio actual en efectivo: " + finalPrice);
+                Console.WriteLine($"\nPrecio actual en efectivo: ${finalPrice}");
 
                 return (cuotes, finalPrice);
 
@@ -37,7 +37,7 @@ namespace TP1_Programacion3.Classes
                 int cuotes = 6;
                 double installmentPrice = finalPrice / cuotes;
 
-                Console.WriteLine("\nPrecio actual en " + cuotes + " sin interes: " + installmentPrice);
+                Console.WriteLine($"\nPrecio actual en ${cuotes} sin interes: ${installmentPrice:F2}");
 
                 return (cuotes, installmentPrice);
 
@@ -48,7 +48,7 @@ namespace TP1_Programacion3.Classes
                 int cuotes = 12;
                 double installmentPrice = finalPrice / cuotes;
 
-                Console.WriteLine("\nPrecio actual en " + cuotes + " con interes: " + installmentPrice);
+                Console.WriteLine($"\nPrecio actual en ${cuotes} con interes: ${installmentPrice}");
 
                 return (cuotes, installmentPrice);
             }
