@@ -91,8 +91,8 @@ namespace TP1_Programacion3
                                         int quantity = int.Parse(Console.ReadLine());
                                         Console.WriteLine("\nElija el metodo de pago: ");
                                         Console.WriteLine("\n1- Efectivo.");
-                                        Console.WriteLine("\n1- 6 cuotas sin interes.");
-                                        Console.WriteLine("\n1- 12 cuotas con interes.");
+                                        Console.WriteLine("\n2- 6 cuotas sin interes.");
+                                        Console.WriteLine("\n3- 12 cuotas con interes.");
                                         int paymentOption = int.Parse(Console.ReadLine());
 
                                         product.Sale(quantity, paymentOption);
@@ -103,6 +103,7 @@ namespace TP1_Programacion3
                                     {
                                         Console.WriteLine("Producto no encontrado.");
                                     }
+                                    //revisar logica, tiene producto encontrado y producto no encontrado al mismo tiempo, revisar si se puede optimizar para que no se repita el mensaje de producto no encontrado por cada iteracion del foreach
                                 }
                                 break;
                             case 0:

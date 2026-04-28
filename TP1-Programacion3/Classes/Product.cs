@@ -22,50 +22,9 @@ namespace TP1_Programacion3.Classes
             this.Name = name;
             this.Price = price;
             this.Stock = stock;
-
-
         }
 
-        public (int, double) CalculateFinalPrice(int quantity, int option)
-        {
-            // al trabajar con opciones, no tiene sentido hacer este metodo abstracto, ya que el descuento 
-            double price = GetPrice();
-
-            if (option == 1)
-            {
-                double finalPrice = (price * quantity) - ((price * quantity) * 0.2);
-                int cuotes = 0;
-
-                Console.WriteLine("\nPrecio actual en efectivo: " + finalPrice);
-
-                return (cuotes, finalPrice);
-
-            }
-            else if (option == 2)
-            {
-                double finalPrice = price * quantity;
-                int cuotes = 6;
-                double installmentPrice = finalPrice / cuotes;
-
-                Console.WriteLine("\nPrecio actual en " + cuotes + " sin interes: " + installmentPrice);
-
-                return (cuotes, installmentPrice);
-
-            }
-            else if (option == 3)
-            {
-                double finalPrice = price * quantity;
-                int cuotes = 12;
-                double installmentPrice = finalPrice / cuotes;
-
-                Console.WriteLine("\nPrecio actual en " + cuotes + " con interes: " + installmentPrice);
-
-                return (cuotes, installmentPrice);
-            }
-
-            Console.WriteLine("\n Opción de pago inválida.");
-            return (0, 0.0);
-        }
+        public abstract (int, double) CalculateFinalPrice(int quantity, int option);
 
         public void Sale(int quantity, int option)
         {
@@ -78,7 +37,6 @@ namespace TP1_Programacion3.Classes
             {
                 SetStock(quantity);
                 Console.WriteLine("\nLa venta se realizo con exito.");
-                
             }
         }
 
