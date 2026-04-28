@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 using TP1_Programacion3.Classes;
 
 namespace TP1_Programacion3
@@ -26,22 +27,33 @@ namespace TP1_Programacion3
             {
                 Console.WriteLine("\n=== SISTEMA DE VENTAS ===");
                 Console.WriteLine("1- Sucursal centro.");
-                Console.WriteLine("1- Sucursal norte.");
+                Console.WriteLine("2- Sucursal norte.");
                 Console.WriteLine("0- Salir.");
                 Console.Write("Seleccione una sucursal: ");
-
+                
+                
                 if (!int.TryParse(Console.ReadLine(), out branchOption))
                 {
                     branchOption= -1;
                     Console.WriteLine("Entrada no valida, presione una tecla para continuar...");
+
                     Console.ReadKey();
+                  
                     continue;
                 }
+                
+                {
+                    Console.Clear();
+                    Console.WriteLine("\nSucursal seleccionada correctamente");
+                    Thread.Sleep(1100);
+                    Console.Clear();
 
+                }
                 if (branchOption == 1)
                 {
                     do
                     {
+                        Console.Clear();
                         Console.WriteLine("\n--- Menú de Sucursal Centro ---");
                         Console.WriteLine("1- Agregar un producto.");
                         Console.WriteLine("2- Listar productos.");
@@ -57,11 +69,13 @@ namespace TP1_Programacion3
                                 AddProduct(1);
                                 break;
                             case 2:
+                                Console.Clear();
                                 Console.WriteLine("\n[Listado de Productos]");
                                 sucursalCentro.showProducts();
+                                Console.ReadKey();
                                 break;
                             case 3:
-
+                                Console.Clear();
                                 Console.WriteLine("Ingrese el id del producto a vender: ");
                                 int productId = int.Parse(Console.ReadLine());
 
@@ -79,6 +93,8 @@ namespace TP1_Programacion3
                                         int paymentOption = int.Parse(Console.ReadLine());
 
                                         product.Sale(quantity, paymentOption);
+                                        Console.ReadKey(); Console.Clear();
+                                        break;
 
                                     } else
                                     {
@@ -87,9 +103,14 @@ namespace TP1_Programacion3
                                 }
                                 break;
                             case 0:
+                                Console.Clear();
                                 Console.WriteLine("\nVolviendo al menú principal...");
+                                Thread.Sleep(1100);
+                                Console.Clear();
+
                                 break;
                             default:
+                                Console.Clear();
                                 Console.WriteLine("\nOpción no válida.");
                                 break;
                         }
@@ -99,7 +120,7 @@ namespace TP1_Programacion3
                 else if (branchOption == 2)
                 {
                     do
-                    {
+                    {   Console.Clear();
                         Console.WriteLine("\n--- Menú de Sucursal Norte ---");
                         Console.WriteLine("1- Agregar un producto.");
                         Console.WriteLine("2- Listar productos.");
@@ -115,9 +136,36 @@ namespace TP1_Programacion3
                             case 2:
                                 Console.WriteLine("\n[Listado de Productos]");
                                 sucursalNorte.showProducts();
+                                Console.ReadKey();
                                 break;
                             case 3:
-                                Console.WriteLine("\n[En desarrollo: Lógica para vender producto]");
+                                Console.Clear();
+                                Console.WriteLine("Ingrese el id del producto a vender: ");
+                                int productId = int.Parse(Console.ReadLine());
+
+                                foreach (Product product in productsListNorte)
+                                {
+                                    if (productId == product.GetId())
+                                    {
+                                        Console.WriteLine("\nProducto encontrado!");
+                                        Console.WriteLine("\nIngrese la cantidad a vender: ");
+                                        int quantity = int.Parse(Console.ReadLine());
+                                        Console.WriteLine("\nElija el metodo de pago: ");
+                                        Console.WriteLine("\n1- Efectivo.");
+                                        Console.WriteLine("\n2- 6 cuotas sin interes.");
+                                        Console.WriteLine("\n3- 12 cuotas con interes.");
+                                        int paymentOption = int.Parse(Console.ReadLine());
+                                        Console.Clear();
+                                        product.Sale(quantity, paymentOption);
+                                        
+                                        Console.ReadKey(); Console.Clear(); 
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Producto no encontrado.");
+                                    }
+                                }
                                 break;
                             case 0:
                                 Console.WriteLine("\nVolviendo al menú principal...");
@@ -141,7 +189,7 @@ namespace TP1_Programacion3
         public static void AddProduct(int branchSelected)
         {
             int option;
-
+            Console.Clear();
             Console.WriteLine("\n[Tipo de producto a crear]");
             Console.WriteLine("\n1- TV.");
             Console.WriteLine("\n2- Heladera.");
@@ -154,7 +202,7 @@ namespace TP1_Programacion3
             {
                 case 1:
                     {
-                        
+                        Console.Clear();
                         Console.WriteLine("\n[Creando TV]");
                         Console.WriteLine("\nIngrese el nombre del producto: ");
                         string name = Console.ReadLine();
@@ -184,6 +232,7 @@ namespace TP1_Programacion3
 
                 case 2:
                     {
+                        Console.Clear();
                         Console.WriteLine("\n[Creando Heladera]");
                         Console.WriteLine("\nIngrese el nombre del producto: ");
                         string name = Console.ReadLine();
@@ -215,6 +264,7 @@ namespace TP1_Programacion3
 
                     case 3:
                     {
+                        Console.Clear();
                         Console.WriteLine("[Creando lavarropas]");
                         Console.WriteLine("\nIngrese el nombre del producto: ");
                         string name = Console.ReadLine();
@@ -246,6 +296,7 @@ namespace TP1_Programacion3
 
                 default:
                     {
+                        Console.Clear();
                         Console.WriteLine("\nOpción no válida.");
 
                         break;

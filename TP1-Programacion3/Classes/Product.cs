@@ -8,8 +8,8 @@ namespace TP1_Programacion3.Classes
 {
     abstract class Product
     {
-        private int Id { get; }
-        private string Name { get; }
+        private int Id;
+        private string Name; 
         private double Price;
         private int Stock;
         private static int idCounter = 0;
@@ -28,7 +28,7 @@ namespace TP1_Programacion3.Classes
 
         public (int, double) CalculateFinalPrice(int quantity, int option)
         {
-            // Hacer este metodo abstracto y que cada clase hija lo implemente a su manera, por ejemplo, el producto de tecnologia no tiene descuento por pago en efectivo, pero el producto de ropa si tiene un descuento del 20% por pago en efectivo.
+            // al trabajar con opciones, no tiene sentido hacer este metodo abstracto, ya que el descuento 
             double price = GetPrice();
 
             if (option == 1)
@@ -78,6 +78,7 @@ namespace TP1_Programacion3.Classes
             {
                 SetStock(quantity);
                 Console.WriteLine("\nLa venta se realizo con exito.");
+                
             }
         }
 
