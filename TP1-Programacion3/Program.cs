@@ -43,10 +43,13 @@ namespace TP1_Programacion3
                 }
                 
                 {
-                    Console.Clear();
-                    Console.WriteLine("\nSucursal seleccionada correctamente");
-                    Thread.Sleep(1100);
-                    Console.Clear();
+                    if(branchOption != 0)
+                    {
+                        Console.Clear();
+                        Console.WriteLine("\nSucursal seleccionada correctamente");
+                        Thread.Sleep(1100);
+                        Console.Clear();
+                    }
 
                 }
                 if (branchOption == 1)
