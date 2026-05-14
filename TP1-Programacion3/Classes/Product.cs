@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace TP1_Programacion3.Classes
@@ -37,6 +38,7 @@ namespace TP1_Programacion3.Classes
             {
                 SetStock(quantity);
                 Console.WriteLine("\nLa venta se realizo con exito.");
+                Thread.Sleep(2000);
             }
         }
 

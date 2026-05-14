@@ -81,7 +81,8 @@ namespace TP1_Programacion3
                                 Console.Clear();
                                 Console.WriteLine("Ingrese el id del producto a vender");
                                 Console.Write("R: ");
-                                int productId = int.Parse(Console.ReadLine());
+                                string input = Console.ReadLine();
+                                bool isString = int.TryParse(input, out int productId);
                                 bool productFound = false;
 
                                 foreach (Product product in productsListCentro)
@@ -92,21 +93,34 @@ namespace TP1_Programacion3
                                         Console.WriteLine("\nProducto encontrado!");
                                         Console.WriteLine("\nIngrese la cantidad a vender");
                                         Console.Write("R: ");
-                                        int quantity = int.Parse(Console.ReadLine());
+                                        string inputQuantity = Console.ReadLine();
+                                        bool amountIsString = int.TryParse(inputQuantity, out int quantity);
+                                        if(!amountIsString)
+                                        {
+                                            Console.WriteLine("Opcion no valida, volviendo al menu.");
+                                            Thread.Sleep(1500);
+                                            break;
+                                        }
                                         Console.WriteLine("\nElija el metodo de pago");
                                         Console.WriteLine("\n1- Efectivo.");
                                         Console.WriteLine("\n2- 6 cuotas sin interes.");
                                         Console.WriteLine("\n3- 12 cuotas con interes.");
                                         Console.Write("R: ");
-                                        int paymentOption = int.Parse(Console.ReadLine());
+                                        string inputPayment = Console.ReadLine();
+                                        bool paymentOptionIsString = int.TryParse(inputPayment, out int paymentOption);
+                                        if(!paymentOptionIsString || paymentOption < 0 || paymentOption > 3)
+                                        {
+                                            Console.WriteLine("Opcion no valida, volviendo al menu.");
+                                            Thread.Sleep(1500);
+                                        } else
+                                        {
                                         product.Sale(quantity, paymentOption);
-                                        Console.ReadKey(); Console.Clear();
+                                        }
+                                        Console.Clear();
                                         break;
-
                                     }
                                 }
-
-                                if (!productFound)
+                                if (!isString || !productFound)
                                 {
                                     Console.WriteLine("Producto no encontrado, volviendo al menu anterior...");
                                     Thread.Sleep(1500);
@@ -122,6 +136,7 @@ namespace TP1_Programacion3
                             default:
                                 Console.Clear();
                                 Console.WriteLine("\nOpción no válida.");
+                                Thread.Sleep(1500);
                                 break;
                         }
 
@@ -151,9 +166,9 @@ namespace TP1_Programacion3
                             case 3:
                                 Console.Clear();
                                 Console.WriteLine("Ingrese el id del producto a vender: ");
-                                int productId = int.Parse(Console.ReadLine());
+                                string input = Console.ReadLine();
+                                bool isString = int.TryParse(input, out int productId);
                                 bool productFound = false;
-
                                 foreach (Product product in productsListNorte)
                                 {
                                     if (productId == product.GetId())
@@ -162,16 +177,32 @@ namespace TP1_Programacion3
                                         Console.WriteLine("\nProducto encontrado!");
                                         Console.WriteLine("\nIngrese la cantidad a vender: ");
                                         Console.Write("R: ");
-                                        int quantity = int.Parse(Console.ReadLine());
+
+                                        string inputQuantity = Console.ReadLine();
+                                        bool amountIsString = int.TryParse(inputQuantity, out int quantity);
+                                        if (!amountIsString)
+                                        {
+                                            Console.WriteLine("Opcion no valida, volviendo al menu.");
+                                            Thread.Sleep(1500);
+                                            break;
+                                        }
                                         Console.WriteLine("\nElija el metodo de pago: ");
                                         Console.WriteLine("\n1- Efectivo.");
                                         Console.WriteLine("\n2- 6 cuotas sin interes.");
                                         Console.WriteLine("\n3- 12 cuotas con interes.");
                                         Console.Write("R: ");
-                                        int paymentOption = int.Parse(Console.ReadLine());
-                                        Console.Clear();
+                                        string inputPayment = Console.ReadLine();
+                                        bool paymentOptionIsString = int.TryParse(inputPayment, out int paymentOption);
+                                        if (!paymentOptionIsString || paymentOption < 0 || paymentOption > 3)
+                                        {
+                                            Console.WriteLine("Opcion no valida, volviendo al menu.");
+                                            Thread.Sleep(1500);
+                                        }
+                                        else
+                                        {
+                                            product.Sale(quantity, paymentOption);
+                                        }
                                         product.Sale(quantity, paymentOption);                                       
-                                        Console.ReadKey(); 
                                         Console.Clear(); 
                                         break;
                                     }
@@ -229,13 +260,35 @@ namespace TP1_Programacion3
                         string name = Console.ReadLine();
                         Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
                         Console.Write("R: ");
-                        double price = double.Parse(Console.ReadLine());
+                        string inputPrice = Console.ReadLine();
+                        bool priceIsString = double.TryParse(inputPrice, out double price);
+                        if (!priceIsString)
+                        {
+                            Console.WriteLine("Precio no valido, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
+
                         Console.WriteLine("\nIngrese el stock disponible en la sucursal");
                         Console.Write("R: ");
-                        int stock = int.Parse(Console.ReadLine());
+                        string inputStock = Console.ReadLine();
+                        bool stockIsString = int.TryParse(inputStock, out int stock);
+                        if (!stockIsString)
+                        {
+                            Console.WriteLine("Opcion no valido, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el tamaño de la pantalla (Expresado en pulgadas, ejemplo 55.5)");
                         Console.Write("R: ");
-                        double inches = double.Parse(Console.ReadLine());
+                        string inputInches = Console.ReadLine();
+                        bool inchesIsString = double.TryParse(inputInches, out double inches);
+                        if (!inchesIsString)
+                        {
+                            Console.WriteLine("Pulgadas no validas, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el tipo de pantalla de la TV");
                         Console.Write("R: ");
                         string screenType = Console.ReadLine();
@@ -264,13 +317,34 @@ namespace TP1_Programacion3
                         string name = Console.ReadLine();
                         Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
                         Console.Write("R: ");
-                        double price = double.Parse(Console.ReadLine());
+                        string inputPrice = Console.ReadLine();
+                        bool priceIsString = double.TryParse(inputPrice, out double price);
+                        if (!priceIsString)
+                        {
+                            Console.WriteLine("Precio no valido, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el stock disponible en la sucursal");
                         Console.Write("R: ");
-                        int stock = int.Parse(Console.ReadLine());
+                        string inputStock = Console.ReadLine();
+                        bool stockIsString = int.TryParse(inputStock, out int stock);
+                        if (!stockIsString)
+                        {
+                            Console.WriteLine("Opcion no valido, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350.5)");
                         Console.Write("R: ");
-                        double capacity = double.Parse(Console.ReadLine());
+                        string inputCapacity = Console.ReadLine();
+                        bool capacityIsString = double.TryParse(inputCapacity, out double capacity);
+                        if (!stockIsString)
+                        {
+                            Console.WriteLine("Capacidad no valida, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el tipo de heladera (Ejemplo: sin freezer, con freezer, etc)");
                         Console.Write("R: ");
                         string type = Console.ReadLine();
@@ -301,13 +375,34 @@ namespace TP1_Programacion3
                         string name = Console.ReadLine();
                         Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
                         Console.Write("R: ");
-                        double price = double.Parse(Console.ReadLine());
+                        string inputPrice = Console.ReadLine();
+                        bool priceIsString = double.TryParse(inputPrice, out double price);
+                        if (!priceIsString)
+                        {
+                            Console.WriteLine("Precio no valido, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el stock disponible en la sucursal");
                         Console.Write("R: ");
-                        int stock = int.Parse(Console.ReadLine());
+                        string inputStock = Console.ReadLine();
+                        bool stockIsString = int.TryParse(inputStock, out int stock);
+                        if (!stockIsString)
+                        {
+                            Console.WriteLine("Opcion no valido, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese la capacidad de carga del lavarropas (Expresada en kg, ejemplo 7.5)");
                         Console.Write("R: ");
-                        double loadCapacity = double.Parse(Console.ReadLine());
+                        string inputCapacity = Console.ReadLine();
+                        bool capacityIsString = double.TryParse(inputCapacity, out double loadCapacity);
+                        if (!stockIsString)
+                        {
+                            Console.WriteLine("Opcion no valida, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el tipo de lavarropas (Ejemplo: carga frontal, carga superior, etc)");
                         Console.Write("R: ");
                         string type = Console.ReadLine();
@@ -333,6 +428,7 @@ namespace TP1_Programacion3
                     {
                         Console.Clear();
                         Console.WriteLine("\nOpción no válida.");
+                        Thread.Sleep(1500);
 
                         break;
                     }
