@@ -17,7 +17,10 @@ namespace TP1_Programacion3.Classes
             this.inches = inches;
             this.screenType = screenType;  
         }
-
+        public string GetTvSpecs()
+        {
+            return $"Tipo de pantalla: {screenType}.\nPulgadas: {inches}.";
+        }
         public override (int, double) CalculateFinalPrice(int quantity, int option)
         {
             double price = GetPrice();

@@ -26,7 +26,8 @@ namespace TP1_Programacion3.Classes
         }
 
         public abstract (int, double) CalculateFinalPrice(int quantity, int option);
-
+   
+        //mover funcion venta a una clase aparte ya que no es responsabilidad del producto realizar la venta.
         public void Sale(int quantity, int option)
         {
             (int, double) result = CalculateFinalPrice(quantity, option);
