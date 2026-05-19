@@ -79,7 +79,7 @@ namespace TP1_Programacion3
                                 Console.ReadKey();
                                 break;
                             case 3:
-                                Sale_Product.SaleView();
+                                Sale_Product.SaleView(branchOption);
                                 break;
                             case 0:
                                 Console.Clear();
@@ -120,7 +120,7 @@ namespace TP1_Programacion3
                                 Console.ReadKey();
                                 break;
                             case 3:
-                                Sale_Product.SaleView();
+                                Sale_Product.SaleView(branchOption);
                                 break;
                             case 0:
                                 Console.WriteLine("\nVolviendo al menú principal...");
