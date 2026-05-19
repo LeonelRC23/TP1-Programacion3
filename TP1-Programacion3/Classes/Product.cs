@@ -15,6 +15,10 @@ namespace TP1_Programacion3.Classes
         private int Stock;
         private static int idCounter = 0;
 
+        public abstract string getSpecs();
+
+        
+        
         public Product(string name, double price, int stock)
         {
             idCounter++;

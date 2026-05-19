@@ -27,11 +27,8 @@ namespace TP1_Programacion3.Classes
                 Console.WriteLine($"Nombre: {product.GetName()}.");
                 Console.WriteLine($"Precio: {product.GetPrice()}.");
                 Console.WriteLine($"Stock: {product.GetStock()}.");
-
-                if (product is Tv tv)
-                {
-                    Console.WriteLine($"{tv.GetTvSpecs()}");
-                }
+                Console.WriteLine($"{product.getSpecs()}");
+                
 
                 Console.WriteLine("------------------------------");
             }
