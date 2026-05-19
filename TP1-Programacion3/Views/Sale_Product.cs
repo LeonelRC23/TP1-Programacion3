@@ -27,7 +27,7 @@ namespace TP1_Programacion3.Views
                 Console.WriteLine("\nIngrese la cantidad a vender");
                 Console.Write("R: ");
                 string inputQuantity = Console.ReadLine();
-        bool amountIsString = int.TryParse(inputQuantity, out int quantity);
+                bool amountIsString = int.TryParse(inputQuantity, out int quantity);
             if (!amountIsString)
             {
                 Console.WriteLine("Opcion no valida, volviendo al menu.");

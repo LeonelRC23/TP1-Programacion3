@@ -17,7 +17,8 @@ namespace TP1_Programacion3.Classes
             this.inches = inches;
             this.screenType = screenType;  
         }
-        public string GetTvSpecs()
+        
+        public override string getSpecs()
         {
             return $"Tipo de pantalla: {screenType}.\nPulgadas: {inches}.";
         }

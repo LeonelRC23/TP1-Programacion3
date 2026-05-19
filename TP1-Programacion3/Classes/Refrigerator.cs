@@ -17,6 +17,11 @@ namespace TP1_Programacion3.Classes
             this.type = type;
         }
 
+        public override string getSpecs()
+        {
+            return $"Tipo de refrigerador: {type}.\nCapacidad: {capacity} litros.";
+        }
+
         public override (int, double) CalculateFinalPrice(int quantity, int option)
         {
             double price = GetPrice();
