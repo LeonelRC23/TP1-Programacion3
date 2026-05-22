@@ -49,6 +49,12 @@ namespace TP1_Programacion3.Views
                             Thread.Sleep(1500);
                             break;
                         }
+                        if (quantity == 0)
+                        {
+                            Console.WriteLine("\nLa cantidad a vender no debe ser 0.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nElija el metodo de pago");
                         Console.WriteLine("\n1- Efectivo.");
                         Console.WriteLine("\n2- 6 cuotas sin interes.");
@@ -109,6 +115,12 @@ namespace TP1_Programacion3.Views
                         if (quantity < 0)
                         {
                             Console.WriteLine("\nLa cantidad a vender no debe ser un numero negativo.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
+                        if (quantity == 0)
+                        {
+                            Console.WriteLine("\nLa cantidad a vender no debe ser 0.");
                             Thread.Sleep(1500);
                             break;
                         }
