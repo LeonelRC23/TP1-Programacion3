@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using TP1_Programacion3.Classes;
 using TP1_Programacion3.Views;
+using TP1_Programacion3.Conections;
 
 namespace TP1_Programacion3
 {
@@ -12,6 +13,8 @@ namespace TP1_Programacion3
         public static List<Product> productsListNorte = new List<Product>();
         static void Main(string[] args)
         {
+            DB_conection.DBconnectionOpen();
+
             int branchOption;
             int productsOption;
 
