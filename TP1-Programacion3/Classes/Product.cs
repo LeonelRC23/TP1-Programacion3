@@ -32,20 +32,7 @@ namespace TP1_Programacion3.Classes
         public abstract (int, double) CalculateFinalPrice(int quantity, int option);
    
         //mover funcion venta a una clase aparte ya que no es responsabilidad del producto realizar la venta.
-        public void Sale(int quantity, int option)
-        {
-            (int, double) result = CalculateFinalPrice(quantity, option);
-
-            if(result == (0, 0.0))
-            {
-                Console.WriteLine("\nLa venta no se realizo.");
-            } else
-            {
-                SetStock(quantity);
-                Console.WriteLine("\nLa venta se realizo con exito.");
-                Thread.Sleep(2000);
-            }
-        }
+        
 
         public int GetId()
         {

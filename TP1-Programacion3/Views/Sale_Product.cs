@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -10,6 +11,56 @@ namespace TP1_Programacion3.Views
 {
     internal class Sale_Product
     {
+        public void Sale(int quantity, int option)
+        {
+            (int, decimal) result = CalculateFinalPrice(quantity, option);
+
+            if (result == (0, 0))
+            {
+                Console.WriteLine("\nLa venta no se realizo.");
+                return;
+            }
+
+            using (MySqlConnection connection = DB_connection.GetConnection())
+            {
+                connection.Open();
+
+                using (MySqlTransaction transaction = connection.BeginTransaction())
+                {
+                    try
+                    {
+                        string query = @"
+                    INSERT INTO Venta (Fecha, IdSucursal)
+                    VALUES (NOW(), @idSucursal);
+
+                    INSERT INTO DetalleVenta (IdVenta, IdProducto, Cantidad, PrecioUnitario)
+                    VALUES (LAST_INSERT_ID(), @idProducto, @cantidad, @precioUnitario);
+
+                    UPDATE Producto
+                    SET Stock = Stock - @cantidad
+                    WHERE IdProducto = @idProducto;";
+
+                        using (MySqlCommand cmd = new MySqlCommand(query, connection, transaction))
+                        {
+                            cmd.Parameters.AddWithValue("@idSucursal", GetIdSucursal());
+                            cmd.Parameters.AddWithValue("@idProducto", GetId());
+                            cmd.Parameters.AddWithValue("@cantidad", quantity);
+                            cmd.Parameters.AddWithValue("@precioUnitario", result.Item2);
+
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        transaction.Commit();
+                        Console.WriteLine("\nLa venta se realizo con exito.");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        Console.WriteLine($"\nError, la venta no se realizo: {ex.Message}");
+                    }
+                }
+            }
+        }
         public static void SaleView(int branchOption)
         {
             if (branchOption == 1)
@@ -63,7 +114,8 @@ namespace TP1_Programacion3.Views
                         }
                         else
                         {
-                            product.Sale(quantity, paymentOption);
+
+                            Sale(quantity, paymentOption);
                         }
                         Console.Clear();
                         break;
@@ -126,7 +178,7 @@ namespace TP1_Programacion3.Views
                         }
                         else
                         {
-                            product.Sale(quantity, paymentOption);
+                            Sale(quantity, paymentOption);
                         }
                         Console.Clear();
                         break;
