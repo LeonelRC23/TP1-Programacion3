@@ -6,19 +6,19 @@ using System.Threading.Tasks;
 
 namespace TP1_Programacion3.Classes
 {
-    internal class WashingMachine : Product
+    internal class Lavarropas : Product
     {
-        private double loadCapacity;
-        private string type;
-        public WashingMachine(string name, double price, int stock, double loadCapacity, string type) : base(name, price, stock)
+        private int CargaKg;
+        private string Tipo;
+        public Lavarropas(string name, double price, int stock, double loadCapacity, string type) : base(name, price, stock)
         {
-            this.loadCapacity = loadCapacity;
-            this.type = type;
+            this.CargaKg = CargaKg;
+            this.Tipo = Tipo;
         }
 
         public override string getSpecs()
         {
-            return $"Tipo de carga: {type}.\nCapacidad de carga: {loadCapacity} kg.";
+            return $"Tipo de carga: {Tipo}.\nCapacidad de carga: {CargaKg} kg.";
         }
 
         public override (int, double) CalculateFinalPrice(int quantity, int option)

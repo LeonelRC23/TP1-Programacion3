@@ -6,20 +6,20 @@ using System.Threading.Tasks;
 
 namespace TP1_Programacion3.Classes
 {
-    internal class Refrigerator : Product
+    internal class Heladera : Producto
     {
-        private double capacity;
-        private string type;
+        private int CapacidadLitros;
+        private string Tipo;
 
-        public Refrigerator(string name, double price, int stock, double capacity, string type) : base(name, price, stock)
+        public Heladera(string Nombre, decimal Precio, int stock, int CapacidadLitros, string Tipo) : base(IdProducto, Codigo, Nombre, Precio, stock, TipoProducto, IdSucursal)
         {
-            this.capacity = capacity;
-            this.type = type;
+            this.CapacidadLitros = CapacidadLitros;
+            this.Tipo = Tipo;
         }
 
         public override string getSpecs()
         {
-            return $"Tipo de refrigerador: {type}.\nCapacidad: {capacity} litros.";
+            return $"Tipo de refrigerador: {Tipo}.\nCapacidad: {CapacidadLitros} litros.";
         }
 
         public override (int, double) CalculateFinalPrice(int quantity, int option)

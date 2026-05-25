@@ -8,6 +8,7 @@ namespace TP1_Programacion3.Classes
 {
     internal class Sucursal
     {
+        private int IdSucursal;
         private string name;
         private List<Product> productsList { get; set; } = new List<Product>();
 
