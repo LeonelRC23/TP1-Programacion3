@@ -8,6 +8,7 @@ namespace TP1_Programacion3.Classes
 {
     internal class Sucursal
     {
+        private int IdSucursal;
         private string name;
         private List<Product> productsList { get; set; } = new List<Product>();
 
@@ -17,7 +18,7 @@ namespace TP1_Programacion3.Classes
             this.productsList = productsList;
         }
 
-        //la funcion no te dice que tipo de producto esta mostrando.
+        
         public void showProducts()
         {
             foreach (Product product in productsList)

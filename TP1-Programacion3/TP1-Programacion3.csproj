@@ -97,6 +97,7 @@
     <Compile Include="Classes\Sucursal.cs" />
     <Compile Include="Classes\Tv.cs" />
     <Compile Include="Classes\WashingMachine.cs" />
+    <Compile Include="Notes .cs" />
     <Compile Include="Conections\DB_conection.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -107,6 +108,5 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

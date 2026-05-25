@@ -11,7 +11,7 @@ namespace TP1_Programacion3.Views
 {
     internal class Sale_Product
     {
-        public void Sale(int quantity, int option)
+        public void Sale(int quantity, int option)  
         {
             (int, decimal) result = CalculateFinalPrice(quantity, option);
 
@@ -54,7 +54,7 @@ namespace TP1_Programacion3.Views
                         Console.WriteLine("\nLa venta se realizo con exito.");
                     }
                     catch (Exception ex)
-                    {
+                    {   
                         transaction.Rollback();
                         Console.WriteLine($"\nError, la venta no se realizo: {ex.Message}");
                     }

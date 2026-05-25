@@ -7,46 +7,54 @@ using System.Threading.Tasks;
 
 namespace TP1_Programacion3.Classes
 {
-    abstract class Product
+    abstract class Producto 
     {
-        private int Id;
-        private string Name; 
-        private double Price;
+        private int IdProducto;
+        private int Codigo;
+        private string Nombre; 
+        private decimal Precio;
         private int Stock;
-        private static int idCounter = 0;
-
+        private string TipoProducto;
+        private string IdSucursal;
+            
         public abstract string getSpecs();
 
         
         
-        public Product(string name, double price, int stock)
+        public Producto(int IdProducto, int Codigo, string Nombre, decimal Precio, int Stock, string TipoProducto, string IdSucursal)
         {
-            idCounter++;
-
-            this.Id = idCounter;
-            this.Name = name;
-            this.Price = price;
-            this.Stock = stock;
+            this.IdProducto = IdProducto;
+            this.Codigo = Codigo;
+            this.Nombre = Nombre;
+            this.Precio = Precio;
+            this.Stock = Stock;
+            this.TipoProducto = TipoProducto;
+            this.IdSucursal = IdSucursal;
         }
 
         public abstract (int, double) CalculateFinalPrice(int quantity, int option);
-   
-        //mover funcion venta a una clase aparte ya que no es responsabilidad del producto realizar la venta.
-        
 
-        public int GetId()
-        {
-            return this.Id;
-        }
+        //mover funcion venta a una clase aparte ya que no es responsabilidad del producto realizar la venta.
+
+
+        public int GetId() { 
+            return IdProducto;
+        }    
+       
+
+        public abstract (int, double) CalculateFinalPrice(int quantity, int option);
+   
+        
+        
 
         public string GetName() 
         {
-            return this.Name;
+            return this.Nombre;
         }
 
         public double GetPrice()
         {
-            return this.Price;
+            return this.Precio;
         }
 
         public int GetStock()

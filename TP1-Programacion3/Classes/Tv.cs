@@ -6,21 +6,21 @@ using System.Threading.Tasks;
 
 namespace TP1_Programacion3.Classes
 {
-    internal class Tv : Product
+    internal class Televisor : Producto
     {
 
-        private double inches;
-        private string screenType;
+        private double Pulgadas;
+        private string TipoPantalla;
 
-        public Tv(string name, double price, int stock, double inches, string screenType) : base(name, price, stock)
+        public Televisor(string Nombre, decimal Precio, int stock, double Pulgadas, string TipoPantalla) : base(IdProducto, Codigo, Nombre, Precio, stock, TipoProducto, IdSucursal)
         {
-            this.inches = inches;
-            this.screenType = screenType;  
+            this.Pulgadas = Pulgadas;
+            this.TipoPantalla = TipoPantalla;  
         }
         
         public override string getSpecs()
         {
-            return $"Tipo de pantalla: {screenType}.\nPulgadas: {inches}.";
+            return $"Tipo de pantalla: {TipoPantalla}.\nPulgadas: {Pulgadas}.";
         }
         public override (int, double) CalculateFinalPrice(int quantity, int option)
         {
