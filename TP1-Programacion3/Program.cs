@@ -9,23 +9,10 @@ namespace TP1_Programacion3
 {
     internal class Program
     {
-        public static List<Product> productsListCentro = new List<Product>();
-        public static List<Product> productsListNorte = new List<Product>();
         static void Main(string[] args)
         {
-            DB_conection.DBconnectionOpen();
-
             int branchOption;
             int productsOption;
-
-            Tv tv1 = new Tv("TV Samsung", 1000.00, 100, 35.5, "Oled");
-            Tv tv2 = new Tv("TV LG", 1200.00, 120, 50.5, "Nano Oled");
-
-            productsListCentro.Add(tv1);
-            productsListNorte.Add(tv2);
-
-            Sucursal sucursalCentro = new Sucursal("Centro", productsListCentro);
-            Sucursal sucursalNorte = new Sucursal("Norte", productsListNorte);
 
             do
             {
@@ -78,7 +65,8 @@ namespace TP1_Programacion3
                             case 2:
                                 Console.Clear();
                                 Console.WriteLine("\n[Listado de Productos]");
-                                sucursalCentro.showProducts();
+                                Sucursal newSucursal = new Sucursal(1);
+                                newSucursal.showProducts();
                                 Console.ReadKey();
                                 break;
                             case 3:
@@ -89,7 +77,6 @@ namespace TP1_Programacion3
                                 Console.WriteLine("\nVolviendo al menú principal...");
                                 Thread.Sleep(1100);
                                 Console.Clear();
-
                                 break;
                             default:
                                 Console.Clear();
@@ -119,7 +106,8 @@ namespace TP1_Programacion3
                                 break;
                             case 2:
                                 Console.WriteLine("\n[Listado de Productos]");
-                                sucursalNorte.showProducts();
+                                Sucursal newSucursal = new Sucursal(2);
+                                newSucursal.showProducts();
                                 Console.ReadKey();
                                 break;
                             case 3:

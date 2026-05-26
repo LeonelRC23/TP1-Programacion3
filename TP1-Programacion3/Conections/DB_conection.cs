@@ -9,27 +9,10 @@ namespace TP1_Programacion3.Conections
 {
     internal class DB_conection
     {
-        static string connectionString = "Server=localhost; Database=ElectrodomesticosDB; User=root; Password=admin";
-        static MySqlConnection connection = new MySqlConnection(connectionString);
-        public static void DBconnectionOpen()
+        public static MySqlConnection GetConnection()
         {
-            try
-            {
-                connection.Open();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-            finally
-            {
-                connection.Close();
-            }
-        }
-
-        public static void DBconnectionClose()
-        {
-            connection.Close();
+            string connectionString = "Server=localhost; Database=ElectrodomesticosDB; User=root; Password=admin";
+            return new MySqlConnection(connectionString);
         }
     }
 }

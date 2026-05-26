@@ -9,19 +9,15 @@ namespace TP1_Programacion3.Classes
 {
     abstract class Producto 
     {
-        private int IdProducto;
-        private int Codigo;
-        private string Nombre; 
-        private decimal Precio;
-        private int Stock;
-        private string TipoProducto;
-        private string IdSucursal;
-            
-        public abstract string getSpecs();
-
-        
-        
-        public Producto(int IdProducto, int Codigo, string Nombre, decimal Precio, int Stock, string TipoProducto, string IdSucursal)
+        protected int IdProducto;
+        protected int Codigo;
+        protected string Nombre;
+        protected decimal Precio;
+        protected int Stock;
+        protected string TipoProducto;
+        protected int IdSucursal;
+                  
+        public Producto(int IdProducto, int Codigo, string Nombre, decimal Precio, int Stock, string TipoProducto, int IdSucursal)
         {
             this.IdProducto = IdProducto;
             this.Codigo = Codigo;
@@ -32,27 +28,19 @@ namespace TP1_Programacion3.Classes
             this.IdSucursal = IdSucursal;
         }
 
-        public abstract (int, double) CalculateFinalPrice(int quantity, int option);
-
-        //mover funcion venta a una clase aparte ya que no es responsabilidad del producto realizar la venta.
-
+        public abstract string getSpecs();
+        public abstract (int, decimal) CalculateFinalPrice(int quantity, int option);
 
         public int GetId() { 
             return IdProducto;
-        }    
-       
-
-        public abstract (int, double) CalculateFinalPrice(int quantity, int option);
-   
-        
-        
+        }     
 
         public string GetName() 
         {
             return this.Nombre;
         }
 
-        public double GetPrice()
+        public decimal GetPrice()
         {
             return this.Precio;
         }
@@ -65,6 +53,10 @@ namespace TP1_Programacion3.Classes
         public void SetStock(int quantity)
         {
             this.Stock = Stock - quantity;
+        }
+        public void SetId(int idDesdeBD)
+        {
+            this.IdProducto = idDesdeBD;
         }
     }
 }

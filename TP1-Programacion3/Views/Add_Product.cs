@@ -29,6 +29,16 @@ namespace TP1_Programacion3.Views
                     {
                         Console.Clear();
                         Console.WriteLine("\n[Creando TV]");
+                        Console.WriteLine("\nIngrese el codigo del producto");
+                        Console.Write("R:");
+                        string inputCode = Console.ReadLine();
+                        bool codeIsString = int.TryParse(inputCode, out int code);
+                        if (!codeIsString)
+                        {
+                            Console.WriteLine("El codigo debe estar compuesto solamente por numeros, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el nombre del producto");
                         Console.Write("R: ");
                         string name = Console.ReadLine();
@@ -63,27 +73,33 @@ namespace TP1_Programacion3.Views
                             Thread.Sleep(1500);
                             break;
                         }
-                        //agregar opciones de tipo de pantalla.
                         Console.WriteLine("\nIngrese el tipo de pantalla de la TV");
                         Console.Write("R: ");
                         string screenType = Console.ReadLine();
                             
-                        Tv newTv = new Tv(name, price, stock, inches, screenType);
+                        Televisor newTv = new Televisor(code, name, (decimal)price, stock, (int)inches, screenType, branchSelected);
 
-                        if (branchSelected == 1)
+                        try
                         {
-                            Program.productsListCentro.Add(newTv);
+                            newTv.SaveInDatabase();
+                            Console.WriteLine("\nProducto agregado a la Base de Datos correctamente.");
                         }
-                        else if (branchSelected == 2)
+                        catch(Exception ex)
                         {
-                            Program.productsListNorte.Add(newTv);
+                            Console.WriteLine($"\nError al guardar en BD: {ex.Message}");
                         }
-                        Console.Clear();
 
+                        //if (branchSelected == 1)
+                        //{
+                        //    Program.productsListCentro.Add(newTv);
+                        //}
+                        //else if (branchSelected == 2)
+                        //{
+                        //    Program.productsListNorte.Add(newTv);
+                        //}
+                        //Console.Clear();
 
-                        Console.WriteLine("\nProducto agregado correctamente.");
                         Thread.Sleep(1500);
-
                         break;
                     }
 
@@ -91,13 +107,23 @@ namespace TP1_Programacion3.Views
                     {
                         Console.Clear();
                         Console.WriteLine("\n[Creando Heladera]");
+                        Console.WriteLine("\nIngrese el codigo del producto");
+                        Console.Write("R:");
+                        string inputCode = Console.ReadLine();
+                        bool codeIsString = int.TryParse(inputCode, out int code);
+                        if (!codeIsString)
+                        {
+                            Console.WriteLine("El codigo debe estar compuesto solamente por numeros, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el nombre del producto");
                         Console.Write("R: ");
                         string name = Console.ReadLine();
                         Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
                         Console.Write("R: ");
                         string inputPrice = Console.ReadLine();
-                        bool priceIsString = double.TryParse(inputPrice, out double price);
+                        bool priceIsString = decimal.TryParse(inputPrice, out decimal price);
                         if (!priceIsString)
                         {
                             Console.WriteLine("Precio no valido, volviendo al menu.");
@@ -117,29 +143,37 @@ namespace TP1_Programacion3.Views
                         Console.WriteLine("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350.5)");
                         Console.Write("R: ");
                         string inputCapacity = Console.ReadLine();
-                        bool capacityIsString = double.TryParse(inputCapacity, out double capacity);
+                        bool capacityIsString = int.TryParse(inputCapacity, out int capacity);
                         if (!stockIsString)
                         {
                             Console.WriteLine("Capacidad no valida, volviendo al menu.");
                             Thread.Sleep(1500);
                             break;
                         }
-                        //agregar opciones de tipo de heladera.
                         Console.WriteLine("\nIngrese el tipo de heladera (Ejemplo: sin freezer, con freezer, etc)");
                         Console.Write("R: ");
                         string type = Console.ReadLine();
 
-                        Refrigerator newRefrigerator = new Refrigerator(name, price, stock, capacity, type);
+                        Heladera newRefrigerator = new Heladera(code, name, price, stock, capacity, type, branchSelected);
 
-                        if (branchSelected == 1)
+                        try
                         {
-                            Program.productsListCentro.Add(newRefrigerator);
+                            newRefrigerator.SaveInDatabase();
+                            Console.WriteLine("\nProducto agregado a la Base de Datos correctamente.");
+                        } catch (Exception ex)
+                        {
+                            Console.WriteLine($"\nError al guardar en BD: {ex.Message}");
+                        }
 
-                        }
-                        else if (branchSelected == 2)
-                        {
-                            Program.productsListNorte.Add(newRefrigerator);
-                        }
+                        //if (branchSelected == 1)
+                        //{
+                        //    Program.productsListCentro.Add(newRefrigerator);
+
+                        //}
+                        //else if (branchSelected == 2)
+                        //{
+                        //    Program.productsListNorte.Add(newRefrigerator);
+                        //}
 
                         Console.Clear();
 
@@ -154,13 +188,23 @@ namespace TP1_Programacion3.Views
                     {
                         Console.Clear();
                         Console.WriteLine("[Creando lavarropas]");
+                        Console.WriteLine("\nIngrese el codigo del producto");
+                        Console.Write("R:");
+                        string inputCode = Console.ReadLine();
+                        bool codeIsString = int.TryParse(inputCode, out int code);
+                        if (!codeIsString)
+                        {
+                            Console.WriteLine("El codigo debe estar compuesto solamente por numeros, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
                         Console.WriteLine("\nIngrese el nombre del producto");
                         Console.Write("R: ");
                         string name = Console.ReadLine();
                         Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
                         Console.Write("R: ");
                         string inputPrice = Console.ReadLine();
-                        bool priceIsString = double.TryParse(inputPrice, out double price);
+                        bool priceIsString = decimal.TryParse(inputPrice, out decimal price);
                         if (!priceIsString)
                         {
                             Console.WriteLine("Precio no valido, volviendo al menu.");
@@ -180,29 +224,38 @@ namespace TP1_Programacion3.Views
                         Console.WriteLine("\nIngrese la capacidad de carga del lavarropas (Expresada en kg, ejemplo 7.5)");
                         Console.Write("R: ");
                         string inputCapacity = Console.ReadLine();
-                        bool capacityIsString = double.TryParse(inputCapacity, out double loadCapacity);
+                        bool capacityIsString = int.TryParse(inputCapacity, out int loadCapacity);
                         if (!stockIsString)
                         {
                             Console.WriteLine("Opcion no valida, volviendo al menu.");
                             Thread.Sleep(1500);
                             break;
                         }
-                        //agergar opciones de tipo de heladera.
                         Console.WriteLine("\nIngrese el tipo de lavarropas (Ejemplo: carga frontal, carga superior, etc)");
                         Console.Write("R: ");
                         string type = Console.ReadLine();
 
-                        WashingMachine newWashingMachine = new WashingMachine(name, price, stock, loadCapacity, type);
+                        Lavarropas newWashingMachine = new Lavarropas(code, name, price, stock, loadCapacity, type, branchSelected);
 
-                        if (branchSelected == 1)
+                        try
                         {
-                            Program.productsListCentro.Add(newWashingMachine);
+                            newWashingMachine.SaveInDatabase();
+                            Console.WriteLine("\nProducto agregado a la Base de Datos correctamente.");
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"\nError al guardar en BD: {ex.Message}");
+                        }
 
-                        }
-                        else if (branchSelected == 2)
-                        {
-                            Program.productsListNorte.Add(newWashingMachine);
-                        }
+                        //if (branchSelected == 1)
+                        //{
+                        //    Program.productsListCentro.Add(newWashingMachine);
+
+                        //}
+                        //else if (branchSelected == 2)
+                        //{
+                        //    Program.productsListNorte.Add(newWashingMachine);
+                        //}
 
                         Console.Clear();
 
