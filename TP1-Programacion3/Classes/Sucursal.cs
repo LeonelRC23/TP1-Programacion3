@@ -10,29 +10,25 @@ namespace TP1_Programacion3.Classes
     {
         private int IdSucursal;
         private string name;
-        private List<Product> productsList { get; set; } = new List<Product>();
+      
 
-        public Sucursal(string name, List<Product> productsList) 
-        {
-            this.name = name;
-            this.productsList = productsList;
-        }
+    
 
-        
-        public void showProducts()
-        {
-            foreach (Product product in productsList)
-            {
+            
+        //public void showProducts()
+        //{
+        //    foreach (Product product in productsList)
+        //    {
                 
-                Console.WriteLine($"Codigo: {product.GetId()}.");
-                Console.WriteLine($"Nombre: {product.GetName()}.");
-                Console.WriteLine($"Precio: {product.GetPrice()}.");
-                Console.WriteLine($"Stock: {product.GetStock()}.");
-                Console.WriteLine($"{product.getSpecs()}");
+        //        Console.WriteLine($"Codigo: {product.GetId()}.");
+        //        Console.WriteLine($"Nombre: {product.GetName()}.");
+        //        Console.WriteLine($"Precio: {product.GetPrice()}.");
+        //        Console.WriteLine($"Stock: {product.GetStock()}.");
+        //        Console.WriteLine($"{product.getSpecs()}");
                 
 
-                Console.WriteLine("------------------------------");
-            }
-        }
+        //        Console.WriteLine("------------------------------");
+        //    }
+        //}
     }
 }

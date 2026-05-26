@@ -9,26 +9,20 @@ namespace TP1_Programacion3
 {
     internal class Program
     {
-        public static List<Product> productsListCentro = new List<Product>();
-        public static List<Product> productsListNorte = new List<Product>();
+        
+ 
         static void Main(string[] args)
         {
-            DB_conection.DBconnectionOpen();
+            
 
             int branchOption;
-            int productsOption;
+          
 
-            Tv tv1 = new Tv("TV Samsung", 1000.00, 100, 35.5, "Oled");
-            Tv tv2 = new Tv("TV LG", 1200.00, 120, 50.5, "Nano Oled");
-
-            productsListCentro.Add(tv1);
-            productsListNorte.Add(tv2);
-
-            Sucursal sucursalCentro = new Sucursal("Centro", productsListCentro);
-            Sucursal sucursalNorte = new Sucursal("Norte", productsListNorte);
+          
 
             do
             {
+                DB_Conexion.VerifyConnection();
                 Console.WriteLine("\n=== SISTEMA DE VENTAS ===");
                 Console.WriteLine("1- Sucursal centro.");
                 Console.WriteLine("2- Sucursal norte.");

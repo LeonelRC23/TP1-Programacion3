@@ -97,7 +97,7 @@
     <Compile Include="Classes\Sucursal.cs" />
     <Compile Include="Classes\Tv.cs" />
     <Compile Include="Classes\WashingMachine.cs" />
-    <Compile Include="Notes .cs" />
+    <None Include="Notes .cs" />
     <Compile Include="Conections\DB_conection.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

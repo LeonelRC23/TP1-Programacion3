@@ -1,8 +1,11 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TP1_Programacion3.Conections;
 
 namespace TP1_Programacion3.Classes
 {
@@ -11,7 +14,7 @@ namespace TP1_Programacion3.Classes
         private int CapacidadLitros;
         private string Tipo;
 
-        public Heladera(string Nombre, decimal Precio, int stock, int CapacidadLitros, string Tipo) : base(IdProducto, Codigo, Nombre, Precio, stock, TipoProducto, IdSucursal)
+        public Heladera(string Nombre, double Precio, int stock, int CapacidadLitros, string Tipo) : base(Nombre, Codigo, Precio, Stock, "Heladera")
         {
             this.CapacidadLitros = CapacidadLitros;
             this.Tipo = Tipo;
@@ -21,6 +24,28 @@ namespace TP1_Programacion3.Classes
         {
             return $"Tipo de refrigerador: {Tipo}.\nCapacidad: {CapacidadLitros} litros.";
         }
+
+        public override void SaveToDB(int idSucursal)
+        {
+            int id = SaveBaseToDB(idSucursal);
+
+            using (MySqlConnection connection = DB_Conexion.GetConnection())
+            {
+                connection.Open();
+                string query = @"
+            INSERT INTO Heladera (IdProducto, CapacidadLitros, Tipo)
+            VALUES (@idProducto, @capacidad, @tipo)";
+
+                using (MySqlCommand cmd = new MySqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@idProducto", id);
+                    cmd.Parameters.AddWithValue("@capacidad", this.CapacidadLitros);
+                    cmd.Parameters.AddWithValue("@tipo", this.Tipo);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
 
         public override (int, double) CalculateFinalPrice(int quantity, int option)
         {

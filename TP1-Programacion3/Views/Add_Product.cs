@@ -29,14 +29,23 @@ namespace TP1_Programacion3.Views
                     {
                         Console.Clear();
                         Console.WriteLine("\n[Creando TV]");
+
+                        Console.WriteLine("\nIngrese el codigo del producto");
+                        Console.Write("R: ");
+                        if (!int.TryParse(Console.ReadLine(), out int codigo))
+                        {
+                            Console.WriteLine("Codigo no valido, volviendo al menu.");
+                            Thread.Sleep(1500);
+                            break;
+                        }
+
                         Console.WriteLine("\nIngrese el nombre del producto");
                         Console.Write("R: ");
-                        string name = Console.ReadLine();
-                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
+                        string Nombre = Console.ReadLine();
+
+                        Console.WriteLine("\nIngrese el precio del producto (ejemplo: 1000.00)");
                         Console.Write("R: ");
-                        string inputPrice = Console.ReadLine();
-                        bool priceIsString = double.TryParse(inputPrice, out double price);
-                        if (!priceIsString)
+                        if (!decimal.TryParse(Console.ReadLine(), out decimal precio))
                         {
                             Console.WriteLine("Precio no valido, volviendo al menu.");
                             Thread.Sleep(1500);
@@ -45,45 +54,40 @@ namespace TP1_Programacion3.Views
 
                         Console.WriteLine("\nIngrese el stock disponible en la sucursal");
                         Console.Write("R: ");
-                        string inputStock = Console.ReadLine();
-                        bool stockIsString = int.TryParse(inputStock, out int stock);
-                        if (!stockIsString)
+                        if (!int.TryParse(Console.ReadLine(), out int stock))
                         {
-                            Console.WriteLine("Opcion no valido, volviendo al menu.");
+                            Console.WriteLine("Stock no valido, volviendo al menu.");
                             Thread.Sleep(1500);
                             break;
                         }
-                        Console.WriteLine("\nIngrese el tamaño de la pantalla (Expresado en pulgadas, ejemplo 55.5)");
+
+                        Console.WriteLine("\nIngrese el tamaño de la pantalla en pulgadas");
                         Console.Write("R: ");
-                        string inputInches = Console.ReadLine();
-                        bool inchesIsString = double.TryParse(inputInches, out double inches);
-                        if (!inchesIsString)
+                        if (!int.TryParse(Console.ReadLine(), out int pulgadas))
                         {
                             Console.WriteLine("Pulgadas no validas, volviendo al menu.");
                             Thread.Sleep(1500);
                             break;
                         }
-                        //agregar opciones de tipo de pantalla.
+
                         Console.WriteLine("\nIngrese el tipo de pantalla de la TV");
                         Console.Write("R: ");
-                        string screenType = Console.ReadLine();
-                            
-                        Tv newTv = new Tv(name, price, stock, inches, screenType);
+                        string tipoPantalla = Console.ReadLine();
 
-                        if (branchSelected == 1)
+                        try
                         {
-                            Program.productsListCentro.Add(newTv);
+                            Televisor newTv = new Televisor(Nombre, codigo, precio, stock, pulgadas, tipoPantalla);
+                            newTv.SaveToDB(branchSelected);
+                            Console.WriteLine("\nProducto agregado correctamente.");
                         }
-                        else if (branchSelected == 2)
+                        catch (Exception ex)
                         {
-                            Program.productsListNorte.Add(newTv);
+                            Console.WriteLine($"\nError: {ex.Message}");
+                            Console.WriteLine($"Inner: {ex.InnerException?.Message}");
+                            Console.ReadKey(); // ← pause so you can read it
                         }
-                        Console.Clear();
 
-
-                        Console.WriteLine("\nProducto agregado correctamente.");
                         Thread.Sleep(1500);
-
                         break;
                     }
 
@@ -114,11 +118,11 @@ namespace TP1_Programacion3.Views
                             Thread.Sleep(1500);
                             break;
                         }
-                        Console.WriteLine("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350.5)");
+                        Console.WriteLine("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350)");
                         Console.Write("R: ");
                         string inputCapacity = Console.ReadLine();
-                        bool capacityIsString = double.TryParse(inputCapacity, out double capacity);
-                        if (!stockIsString)
+                        bool capacityIsString = int.TryParse(inputCapacity, out int capacity);
+                        if (!capacityIsString)
                         {
                             Console.WriteLine("Capacidad no valida, volviendo al menu.");
                             Thread.Sleep(1500);
@@ -129,7 +133,7 @@ namespace TP1_Programacion3.Views
                         Console.Write("R: ");
                         string type = Console.ReadLine();
 
-                        Refrigerator newRefrigerator = new Refrigerator(name, price, stock, capacity, type);
+                        Heladera newRefrigerator = new Heladera(name, price, stock, capacity, type);
 
                         if (branchSelected == 1)
                         {
@@ -177,11 +181,11 @@ namespace TP1_Programacion3.Views
                             Thread.Sleep(1500);
                             break;
                         }
-                        Console.WriteLine("\nIngrese la capacidad de carga del lavarropas (Expresada en kg, ejemplo 7.5)");
+                        Console.WriteLine("\nIngrese la capacidad de carga del lavarropas (Expresada en kg, ejemplo 7)");
                         Console.Write("R: ");
                         string inputCapacity = Console.ReadLine();
-                        bool capacityIsString = double.TryParse(inputCapacity, out double loadCapacity);
-                        if (!stockIsString)
+                        bool capacityIsString = int.TryParse(inputCapacity, out int loadCapacity);
+                        if (!capacityIsString)
                         {
                             Console.WriteLine("Opcion no valida, volviendo al menu.");
                             Thread.Sleep(1500);
@@ -192,7 +196,7 @@ namespace TP1_Programacion3.Views
                         Console.Write("R: ");
                         string type = Console.ReadLine();
 
-                        WashingMachine newWashingMachine = new WashingMachine(name, price, stock, loadCapacity, type);
+                        Lavarropas newWashingMachine = new Lavarropas(name, price, stock, loadCapacity, type);
 
                         if (branchSelected == 1)
                         {

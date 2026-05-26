@@ -1,18 +1,20 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TP1_Programacion3.Conections;
 
 namespace TP1_Programacion3.Classes
 {
     internal class Televisor : Producto
     {
 
-        private double Pulgadas;
+        private int Pulgadas;
         private string TipoPantalla;
 
-        public Televisor(string Nombre, decimal Precio, int stock, double Pulgadas, string TipoPantalla) : base(IdProducto, Codigo, Nombre, Precio, stock, TipoProducto, IdSucursal)
+        public Televisor(string Nombre, int Codigo, decimal Precio, int Stock, int Pulgadas, string TipoPantalla) : base(Nombre, Codigo, Precio, Stock, "Televisor")
         {
             this.Pulgadas = Pulgadas;
             this.TipoPantalla = TipoPantalla;  
@@ -21,6 +23,39 @@ namespace TP1_Programacion3.Classes
         public override string getSpecs()
         {
             return $"Tipo de pantalla: {TipoPantalla}.\nPulgadas: {Pulgadas}.";
+        }
+
+        public override void SaveToDB(int idSucursal)
+        {
+            int id = SaveBaseToDB(idSucursal);
+
+            try
+            {
+                using (MySqlConnection connection = DB_Conexion.GetConnection())
+                {
+                    connection.Open();
+                    string query = @"
+            INSERT INTO Televisor (IdProducto, Pulgadas, TipoPantalla)
+            VALUES (@idProducto, @pulgadas, @tipoPantalla)";
+
+                    using (MySqlCommand cmd = new MySqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@idProducto", id);
+                        cmd.Parameters.AddWithValue("@pulgadas", this.Pulgadas);
+                        cmd.Parameters.AddWithValue("@tipoPantalla", this.TipoPantalla);
+                        int affected = cmd.ExecuteNonQuery();
+                        if (affected == 0)
+                        {
+                            Console.WriteLine("Warning: inserting Televisor affected 0 rows.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error inserting Televisor into DB: " + ex.Message);
+                Console.WriteLine(ex.StackTrace);
+            }
         }
         public override (int, double) CalculateFinalPrice(int quantity, int option)
         {

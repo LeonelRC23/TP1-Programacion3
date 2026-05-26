@@ -7,29 +7,37 @@ using MySql.Data.MySqlClient;
 
 namespace TP1_Programacion3.Conections
 {
-    internal class DB_conection
+
+    internal static class DB_Conexion
     {
-        static string connectionString = "Server=localhost; Database=ElectrodomesticosDB; User=root; Password=admin";
-        static MySqlConnection connection = new MySqlConnection(connectionString);
-        public static void DBconnectionOpen()
+
+        private static readonly string connectionString =
+        "Server=localhost;" +
+        "Database=electrodomesticosdb;" +
+        "User=root;" +
+        "Password=Just99styles;";
+
+
+        public static MySqlConnection GetConnection()
+        {
+            return new MySqlConnection(connectionString);
+        }
+        public static void VerifyConnection()
         {
             try
             {
-                connection.Open();
+                using (var conn = GetConnection())
+                {
+                    conn.Open();
+                    Console.WriteLine("Conexion a la DB exitosa.");
+                    Console.ReadKey();
+                }
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine("Error connecting to DB: " + ex.Message);
+                Console.ReadKey();
             }
-            finally
-            {
-                connection.Close();
-            }
-        }
-
-        public static void DBconnectionClose()
-        {
-            connection.Close();
         }
     }
 }

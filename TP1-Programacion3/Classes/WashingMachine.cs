@@ -1,16 +1,19 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TP1_Programacion3.Conections;
 
 namespace TP1_Programacion3.Classes
 {
-    internal class Lavarropas : Product
+    internal class Lavarropas : Producto
     {
         private int CargaKg;
         private string Tipo;
-        public Lavarropas(string name, double price, int stock, double loadCapacity, string type) : base(name, price, stock)
+        public Lavarropas(string Nombre, double Precio, int stock, int CargaKg, string Tipo) : base(Nombre, Codigo, Precio, Stock, "Lavarropas")
         {
             this.CargaKg = CargaKg;
             this.Tipo = Tipo;
@@ -21,6 +24,26 @@ namespace TP1_Programacion3.Classes
             return $"Tipo de carga: {Tipo}.\nCapacidad de carga: {CargaKg} kg.";
         }
 
+        public override void SaveToDB(int idSucursal)
+        {
+            int id = SaveBaseToDB(idSucursal);
+
+            using (MySqlConnection connection = DB_Conexion.GetConnection())
+            {
+                connection.Open();
+                string query = @"
+            INSERT INTO Lavarropas (IdProducto, CargaKg, Tipo)
+            VALUES (@idProducto, @cargaKg, @tipo)";
+
+                using (MySqlCommand cmd = new MySqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@idProducto", id);
+                    cmd.Parameters.AddWithValue("@cargaKg", this.CargaKg);
+                    cmd.Parameters.AddWithValue("@tipo", this.Tipo);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
         public override (int, double) CalculateFinalPrice(int quantity, int option)
         {
             double price = GetPrice();
