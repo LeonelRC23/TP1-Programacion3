@@ -107,52 +107,12 @@ namespace TP1_Programacion3.Views
                     {
                         Console.Clear();
                         Console.WriteLine("\n[Creando Heladera]");
-                        Console.WriteLine("\nIngrese el codigo del producto");
-                        Console.Write("R:");
-                        string inputCode = Console.ReadLine();
-                        bool codeIsString = int.TryParse(inputCode, out int code);
-                        if (!codeIsString)
-                        {
-                            Console.WriteLine("El codigo debe estar compuesto solamente por numeros, volviendo al menu.");
-                            Thread.Sleep(1500);
-                            break;
-                        }
-                        Console.WriteLine("\nIngrese el nombre del producto");
-                        Console.Write("R: ");
-                        string name = Console.ReadLine();
-                        Console.WriteLine("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
-                        Console.Write("R: ");
-                        string inputPrice = Console.ReadLine();
-                        bool priceIsString = decimal.TryParse(inputPrice, out decimal price);
-                        if (!priceIsString)
-                        {
-                            Console.WriteLine("Precio no valido, volviendo al menu.");
-                            Thread.Sleep(1500);
-                            break;
-                        }
-                        Console.WriteLine("\nIngrese el stock disponible en la sucursal");
-                        Console.Write("R: ");
-                        string inputStock = Console.ReadLine();
-                        bool stockIsString = int.TryParse(inputStock, out int stock);
-                        if (!stockIsString)
-                        {
-                            Console.WriteLine("Opcion no valido, volviendo al menu.");
-                            Thread.Sleep(1500);
-                            break;
-                        }
-                        Console.WriteLine("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350.5)");
-                        Console.Write("R: ");
-                        string inputCapacity = Console.ReadLine();
-                        bool capacityIsString = int.TryParse(inputCapacity, out int capacity);
-                        if (!stockIsString)
-                        {
-                            Console.WriteLine("Capacidad no valida, volviendo al menu.");
-                            Thread.Sleep(1500);
-                            break;
-                        }
-                        Console.WriteLine("\nIngrese el tipo de heladera (Ejemplo: sin freezer, con freezer, etc)");
-                        Console.Write("R: ");
-                        string type = Console.ReadLine();
+                        int code = Validations.ReadInt("\nIngrese el código del producto");
+                        string name = Validations.ReadString("\nIngrese el nombre del producto");
+                        decimal price = Validations.ReadDecimal("\nIngrese el precio del producto (Con dos digitos al final, ejemplo: 1000.00)");
+                        int stock = Validations.ReadInt("\nIngrese el stock disponible en la sucursal");
+                        int capacity = Validations.ReadInt("\nIngrese la capacidad de la heladera (Expresada en litros, ejemplo 350.5)");
+                        string type = Validations.ReadString("\nIngrese el tipo de heladera (Ejemplo: sin freezer, con freezer, etc)");
 
                         Heladera newRefrigerator = new Heladera(code, name, price, stock, capacity, type, branchSelected);
 
@@ -164,16 +124,6 @@ namespace TP1_Programacion3.Views
                         {
                             Console.WriteLine($"\nError al guardar en BD: {ex.Message}");
                         }
-
-                        //if (branchSelected == 1)
-                        //{
-                        //    Program.productsListCentro.Add(newRefrigerator);
-
-                        //}
-                        //else if (branchSelected == 2)
-                        //{
-                        //    Program.productsListNorte.Add(newRefrigerator);
-                        //}
 
                         Console.Clear();
 
@@ -194,6 +144,7 @@ namespace TP1_Programacion3.Views
                         bool codeIsString = int.TryParse(inputCode, out int code);
                         if (!codeIsString)
                         {
+
                             Console.WriteLine("El codigo debe estar compuesto solamente por numeros, volviendo al menu.");
                             Thread.Sleep(1500);
                             break;

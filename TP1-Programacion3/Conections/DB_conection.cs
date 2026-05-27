@@ -11,7 +11,8 @@ namespace TP1_Programacion3.Conections
     {
         public static MySqlConnection GetConnection()
         {
-            string connectionString = "Server=localhost; Database=ElectrodomesticosDB; User=root; Password=admin";
+            //string connectionString = "Server=localhost; Database=ElectrodomesticosDB; User=root; Password=admin"; //LeoDB
+            string connectionString = "Server=localhost; Database=electrodomesticosdb; User=root; Password=Just99styles"; //IgnacioDB
             return new MySqlConnection(connectionString);
         }
     }
