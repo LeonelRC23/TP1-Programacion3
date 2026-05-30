@@ -74,7 +74,7 @@ namespace TP1_Programacion3.Classes
             {
                 decimal finalPrice = (price * quantity) - ((price * quantity) * 0.2m);
                 int cuotes = 0;
-                Console.WriteLine($"\nPrecio actual en efectivo: ${finalPrice}");
+                Console.WriteLine($"\nPrecio actual en efectivo: ${finalPrice}, se aplico un descuento del 20%");
                 return (cuotes, finalPrice);
             }
             else if (option == 2)
