@@ -102,6 +102,8 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Views\Add_Product.cs" />
+    <Compile Include="Views\Delete_Product.cs" />
+    <Compile Include="Views\Edit_Product.cs" />
     <Compile Include="Views\Sale_Product.cs" />
     <Compile Include="Views\Validations.cs" />
   </ItemGroup>

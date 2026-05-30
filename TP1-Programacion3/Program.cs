@@ -26,9 +26,12 @@ namespace TP1_Programacion3
                 if (!int.TryParse(Console.ReadLine(), out branchOption))
                 {
                     branchOption = -1;
+                    Console.Clear();
                     Console.WriteLine("Entrada no valida, presione una tecla para continuar...");
 
                     Console.ReadKey();
+
+                    Console.Clear();
 
                     continue;
                 }
@@ -52,6 +55,8 @@ namespace TP1_Programacion3
                         Console.WriteLine("1- Agregar un producto.");
                         Console.WriteLine("2- Listar productos.");
                         Console.WriteLine("3- Vender un producto.");
+                        Console.WriteLine("4- Editar un producto.");
+                        Console.WriteLine("5- Eliminar un producto.");
                         Console.WriteLine("0- Volver al menú de sucursales.");
                         Console.Write("Ingrese una opción: ");
 
@@ -71,6 +76,12 @@ namespace TP1_Programacion3
                                 break;
                             case 3:
                                 Sale_Product.SaleView(branchOption);
+                                break;
+                            case 4:
+                                Edit_Product.EditProductView(1);
+                                break;
+                            case 5:
+                                Delete_Product.DeleteProductView(1);
                                 break;
                             case 0:
                                 Console.Clear();
@@ -96,6 +107,8 @@ namespace TP1_Programacion3
                         Console.WriteLine("1- Agregar un producto.");
                         Console.WriteLine("2- Listar productos.");
                         Console.WriteLine("3- Vender un producto.");
+                        Console.WriteLine("4- Editar un producto.");
+                        Console.WriteLine("5- Eliminar un producto.");
                         Console.WriteLine("0- Volver al menú de sucursales.");
                         Console.Write("Ingrese una opción: ");
                         if (!int.TryParse(Console.ReadLine(), out productsOption)) productsOption = -1;
@@ -112,6 +125,12 @@ namespace TP1_Programacion3
                                 break;
                             case 3:
                                 Sale_Product.SaleView(branchOption);
+                                break;
+                            case 4:
+                                Edit_Product.EditProductView(2);
+                                break;
+                            case 5:
+                                Delete_Product.DeleteProductView(2);
                                 break;
                             case 0:
                                 Console.WriteLine("\nVolviendo al menú principal...");
